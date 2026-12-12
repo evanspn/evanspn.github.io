@@ -1,0 +1,100 @@
+:root {
+  --bg: #faf8f5;
+  --fg: #1c1b19;
+  --muted: #5e5a54;
+  --line: #e4dfd7;
+  --card: #ffffff;
+  --accent: #a65d37;
+  --shot-bg: #f1ede7;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161514;
+    --fg: #ece8e2;
+    --muted: #a8a29a;
+    --line: #2d2a27;
+    --card: #1e1c1a;
+    --accent: #d98a5f;
+    --shot-bg: #262321;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+header.site { padding: 56px 0 24px; }
+header.site h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.02em; }
+header.site .bio { font-size: 1.15rem; color: var(--muted); margin: 0 0 16px; max-width: 46ch; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 0; margin: 0; list-style: none; }
+
+.lede { border-top: 1px solid var(--line); padding: 28px 0 8px; max-width: 68ch; }
+.lede h2, section.project h2 { font-size: 1.5rem; margin: 0 0 8px; letter-spacing: -0.01em; }
+
+section.project {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+  margin: 28px 0;
+}
+.project .kicker { color: var(--muted); margin: 0 0 14px; }
+.project .tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 1px 10px;
+  margin-left: 8px;
+  vertical-align: middle;
+  color: var(--muted);
+}
+.project ul { padding-left: 1.2em; margin: 12px 0; }
+.project li { margin: 6px 0; }
+.stack { color: var(--muted); font-size: 0.95rem; margin: 14px 0 0; }
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 18px 0 6px;
+}
+.shots.wide { grid-template-columns: 1fr; }
+figure { margin: 0; }
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--shot-bg);
+}
+figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+
+footer.site { border-top: 1px solid var(--line); padding: 24px 0 48px; color: var(--muted); font-size: 0.95rem; }
+
+@media (max-width: 600px) {
+  header.site { padding-top: 36px; }
+  header.site h1 { font-size: 1.8rem; }
+  section.project { padding: 20px; border-radius: 12px; }
+}
+.shots .span-all { grid-column: 1 / -1; }
+
+/* architecture diagram (inline SVG, follows light/dark) */
+.diagram { margin: 18px 0 6px; }
+.arch { display: block; width: 100%; max-width: 620px; height: auto; margin: 0 auto; }
+.arch .node { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+.arch .node.hl { stroke: var(--accent); }
+.arch .node.store { fill: var(--shot-bg); }
+.arch .t { fill: var(--fg); font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+.arch .s { fill: var(--muted); font: 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+.arch .e { stroke: var(--muted); stroke-width: 1.5; }
+.arch .ahd { fill: var(--muted); }
+.project h3 { font-size: 1.1rem; margin: 22px 0 4px; }
