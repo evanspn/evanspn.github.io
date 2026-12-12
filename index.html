@@ -39,24 +39,24 @@
         <svg class="arch" viewBox="0 0 500 640" role="img" aria-labelledby="ag-title"><title id="ag-title">Ask Ghost architecture: phone app, automatic model routing, shared tool layer, deep-research worker, loopback data API, encrypted store, and nightly memory consolidation</title><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><rect class="node" x="16" y="16" width="468" height="52" rx="10"/><text class="t" x="28" y="40">Phone app</text><text class="s" x="28" y="60">Next.js PWA · streamed answers</text><rect class="node" x="16" y="104" width="222" height="86" rx="10"/><text class="t" x="28" y="128">Quick chat</text><text class="s" x="28" y="148">Claude Haiku by default,</text><text class="s" x="28" y="165">Sonnet when the question</text><text class="s" x="28" y="182">needs it: chosen in code</text><rect class="node hl" x="262" y="104" width="222" height="86" rx="10"/><text class="t" x="274" y="128">Deep research</text><text class="s" x="274" y="148">Claude Opus, high effort,</text><text class="s" x="274" y="165">queued in the background</text><rect class="node" x="16" y="226" width="222" height="86" rx="10"/><text class="t" x="28" y="250">Tool layer</text><text class="s" x="28" y="270">21 tools · skills on demand</text><text class="s" x="28" y="287">date and figure maths</text><text class="s" x="28" y="304">in code, never the model</text><rect class="node hl" x="262" y="226" width="222" height="86" rx="10"/><text class="t" x="274" y="250">Research worker</text><text class="s" x="274" y="270">claims queued questions,</text><text class="s" x="274" y="287">researches with the same</text><text class="s" x="274" y="304">tools; pushes the answer</text><rect class="node" x="16" y="348" width="222" height="70" rx="10"/><text class="t" x="28" y="372">Data API</text><text class="s" x="28" y="392">loopback RPC · fixed ops</text><text class="s" x="28" y="409">no outbound network</text><rect class="node" x="262" y="348" width="222" height="70" rx="10"/><text class="t" x="274" y="372">MCP server</text><text class="s" x="274" y="392">the same tools,</text><text class="s" x="274" y="409">one implementation</text><rect class="node store" x="16" y="454" width="468" height="52" rx="10"/><text class="t" x="28" y="478">Encrypted store</text><text class="s" x="28" y="498">memory · goals · reminders · research queue · conversations</text><rect class="node" x="16" y="542" width="222" height="86" rx="10"/><text class="t" x="28" y="566">Nightly consolidation</text><text class="s" x="28" y="586">adds facts only with a</text><text class="s" x="28" y="603">verbatim owner quote;</text><text class="s" x="28" y="620">backup and prune</text><rect class="node" x="262" y="542" width="222" height="86" rx="10"/><text class="t" x="274" y="566">Weekly brief</text><text class="s" x="274" y="586">no tools; prose rejected</text><text class="s" x="274" y="603">if it contains a digit</text><line class="e" x1="127" y1="68" x2="127" y2="102" marker-end="url(#ah)"/><line class="e" x1="238" y1="147" x2="260" y2="147" marker-end="url(#ah)"/><line class="e" x1="127" y1="190" x2="127" y2="224" marker-end="url(#ah)"/><line class="e" x1="373" y1="190" x2="373" y2="224" marker-end="url(#ah)"/><line class="e" x1="127" y1="312" x2="127" y2="346" marker-end="url(#ah)"/><line class="e" x1="373" y1="312" x2="373" y2="346" marker-end="url(#ah)"/><line class="e" x1="262" y1="383" x2="240" y2="383" marker-end="url(#ah)"/><line class="e" x1="127" y1="418" x2="127" y2="452" marker-end="url(#ah)"/><line class="e" x1="127" y1="540" x2="127" y2="508" marker-end="url(#ah)"/></svg>
         <figcaption>Architecture. Highlighted: the background research path.</figcaption>
       </figure>
-      <ul class="harness">
-        <li><strong>Automatic model routing.</strong> A small model answers by default; code moves the question to a mid-tier model for documents, comparisons, long questions or long threads. When a question deserves real research, the assistant escalates it itself to a top-tier model at high effort. The user never picks a model, and token cost is tracked per model.</li>
-        <li><strong>A background research worker.</strong> Escalated questions go into a durable queue instead of keeping the phone waiting. A worker on the server claims them a few at a time, researches each one with web search and the same tools and memory the chat uses, then stores the answer and sends a push notification. If a run fails, the worker retries on a fallback path, so no question is silently dropped.</li>
-        <li><strong>One tool layer, two agent loops.</strong> The chat and the research worker share one tool implementation, which is also exposed as an MCP server. Skills load on demand from a short, cache-stable index.</li>
-        <li><strong>Safety by structure, not by prompt.</strong> The unattended weekly brief is written by a model with no tools, and its prose is rejected if it contains a digit, so every figure comes from deterministic code. Third-party names pass a character allowlist before any model sees them, and web results are treated as data, never instructions.</li>
-        <li><strong>Infrastructure.</strong> A single loopback RPC service with a fixed op table and no outbound network, reached through an outbound-only tunnel with a self-healing watchdog; two-key AES-GCM encryption so the server cannot read the financial data it stores; integrity-checked backups; and behavioural evals against the deployed app.</li>
+      <ul class="features one-col">
+        <li><strong>Automatic model routing</strong><span>A small model answers by default; code moves the question to a mid-tier model for documents, comparisons, long questions or long threads. When a question deserves real research, the assistant escalates it itself to a top-tier model at high effort. The user never picks a model, and token cost is tracked per model.</span></li>
+        <li><strong>A background research worker</strong><span>Escalated questions go into a durable queue instead of keeping the phone waiting. A worker on the server claims them a few at a time, researches each one with web search and the same tools and memory the chat uses, then stores the answer and sends a push notification. If a run fails, the worker retries on a fallback path, so no question is silently dropped.</span></li>
+        <li><strong>One tool layer, two agent loops</strong><span>The chat and the research worker share one tool implementation, which is also exposed as an MCP server. Skills load on demand from a short, cache-stable index.</span></li>
+        <li><strong>Safety by structure, not by prompt</strong><span>The unattended weekly brief is written by a model with no tools, and its prose is rejected if it contains a digit, so every figure comes from deterministic code. Third-party names pass a character allowlist before any model sees them, and web results are treated as data, never instructions.</span></li>
+        <li><strong>Infrastructure</strong><span>A single loopback RPC service with a fixed op table and no outbound network, reached through an outbound-only tunnel with a self-healing watchdog; two-key AES-GCM encryption so the server cannot read the financial data it stores; integrity-checked backups; and behavioural evals against the deployed app.</span></li>
       </ul>
       </div>
       <h3>Memory</h3>
       <p>Memory is designed so the owner can read and correct everything the assistant believes, and so the model cannot write itself a false history.</p>
       <ul class="features">
-        <li><strong>Layers.</strong> The current thread is short-term context. Durable facts about the owner are short, capped, deduplicated records. Goals with progress notes, reminders, calendar events and tickets are separate structured tables, each with its own tools, rather than free text.</li>
-        <li><strong>Always in context.</strong> Every prompt carries what the assistant knows (facts plus active goals), placed after the prompt-cache breakpoint so the cached instructions stay byte-stable. If the store is unreachable, the block is empty rather than an error.</li>
-        <li><strong>Written in conversation.</strong> The model can remember, recall and forget facts as it talks. Its instructions limit it to facts about the owner, never conclusions drawn from their data.</li>
-        <li><strong>Nightly consolidation.</strong> A scheduled job rereads the encrypted conversation log since its last run and proposes at most five new facts and two removals. It never rewrites a fact. Code accepts a new fact only if it carries a verbatim quote of at least twelve characters from the owner's own messages (not the assistant's, not web content), and a removal must cite the exact fact and a reason. The job runs in a tightly sandboxed service.</li>
-        <li><strong>Audit, not autopilot.</strong> A separate health check reports contradictions, stale or redundant facts and overreach for the owner to review; it never edits anything.</li>
-        <li><strong>Learned style with fixed limits.</strong> The assistant can append short notes on how the owner likes answers (the most recent 25 are kept), but its safety rules sit after them in the prompt, where a self-adjustment cannot reach them.</li>
-        <li><strong>Private by default.</strong> Every conversation turn is encrypted at rest with AES-256-GCM and pruned after 90 days.</li>
+        <li><strong>Layers</strong><span>The current thread is short-term context. Durable facts about the owner are short, capped, deduplicated records. Goals with progress notes, reminders, calendar events and tickets are separate structured tables, each with its own tools, rather than free text.</span></li>
+        <li><strong>Always in context</strong><span>Every prompt carries what the assistant knows (facts plus active goals), placed after the prompt-cache breakpoint so the cached instructions stay byte-stable. If the store is unreachable, the block is empty rather than an error.</span></li>
+        <li><strong>Written in conversation</strong><span>The model can remember, recall and forget facts as it talks. Its instructions limit it to facts about the owner, never conclusions drawn from their data.</span></li>
+        <li><strong>Nightly consolidation</strong><span>A scheduled job rereads the encrypted conversation log since its last run and proposes at most five new facts and two removals. It never rewrites a fact. Code accepts a new fact only if it carries a verbatim quote of at least twelve characters from the owner's own messages (not the assistant's, not web content), and a removal must cite the exact fact and a reason. The job runs in a tightly sandboxed service.</span></li>
+        <li><strong>Audit, not autopilot</strong><span>A separate health check reports contradictions, stale or redundant facts and overreach for the owner to review; it never edits anything.</span></li>
+        <li><strong>Learned style with fixed limits</strong><span>The assistant can append short notes on how the owner likes answers (the most recent 25 are kept), but its safety rules sit after them in the prompt, where a self-adjustment cannot reach them.</span></li>
+        <li><strong>Private by default</strong><span>Every conversation turn is encrypted at rest with AES-256-GCM and pruned after 90 days.</span></li>
       </ul>
       <ul class="stack"><li>Next.js</li><li>Python</li><li>SQLite</li><li>Claude API (Haiku, Sonnet, Opus)</li><li>MCP</li><li>systemd</li><li>Vercel</li></ul>
     </section>
@@ -66,10 +66,14 @@
       <h2>gideon</h2>
       <p class="kicker">A reading environment for Kobo e-readers, written in Rust. It replaces the stock reading interface with its own library, EPUB reader and reading statistics, and lets you send a book from your phone to the device.</p>
 
-      <div class="shots">
+      <div class="tabs" role="tablist" aria-label="gideon views">
+        <button role="tab" aria-selected="true" aria-controls="gideon-app" id="tab-gideon-app">App</button>
+        <button role="tab" aria-selected="false" aria-controls="gideon-ui" id="tab-gideon-ui">UI components</button>
+      </div>
+      <div class="shots tab-panel" id="gideon-app">
         <figure>
           <img src="assets/shots/gideon-stats.png" width="1264" height="1680" loading="lazy"
-               alt="Today screen: reading streak, pages read, an 18-week activity heatmap and the book in progress">
+               alt="Today screen: reading streak, books and pages read, a month calendar of reading sessions and the book in progress">
           <figcaption>Today: reading statistics and what to read next</figcaption>
         </figure>
         <figure>
@@ -83,14 +87,49 @@
           <figcaption>EPUB reader</figcaption>
         </figure>
       </div>
+      <div class="components tab-panel" id="gideon-ui" hidden>
+        <p class="panel-note">Every piece below is drawn by gideon's own Rust component library on the real panel geometry (1264×1680), cropped from headless renders of the app.</p>
+        <figure>
+          <img src="assets/shots/components/stat-tiles.png" width="1264" height="204" loading="lazy" alt="Stat tiles: Streak, books and pages read with qualifiers">
+          <figcaption><strong>Stat tiles.</strong> Streak, books and pages read with qualifiers</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/shots/components/calendar.png" width="1264" height="1035" loading="lazy" alt="Month calendar: Reading sessions laid out as bars, one lane per book">
+          <figcaption><strong>Month calendar.</strong> Reading sessions laid out as bars, one lane per book</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/shots/components/heatmap.png" width="1264" height="610" loading="lazy" alt="Activity heatmap: 18 weeks, four intensity levels and a legend">
+          <figcaption><strong>Activity heatmap.</strong> 18 weeks, four intensity levels and a legend</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/shots/components/sliders.png" width="1264" height="280" loading="lazy" alt="Sheet and sliders: Quick settings: brightness and night warmth">
+          <figcaption><strong>Sheet and sliders.</strong> Quick settings: brightness and night warmth</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/shots/components/setting-tiles.png" width="1264" height="412" loading="lazy" alt="Setting tiles: Accent-ruled tiles for one-tap options">
+          <figcaption><strong>Setting tiles.</strong> Accent-ruled tiles for one-tap options</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/shots/components/list-rows.png" width="1264" height="405" loading="lazy" alt="Section header and list rows: Shared by Today, Library and Settings">
+          <figcaption><strong>Section header and list rows.</strong> Shared by Today, Library and Settings</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/shots/components/continue-card.png" width="1264" height="180" loading="lazy" alt="Continue card: Title, position and progress bar">
+          <figcaption><strong>Continue card.</strong> Title, position and progress bar</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/shots/components/nav-bar.png" width="1264" height="104" loading="lazy" alt="Navigation bar: Active tab marked by weight and an accent bar">
+          <figcaption><strong>Navigation bar.</strong> Active tab marked by weight and an accent bar</figcaption>
+        </figure>
+      </div>
 
       <ul class="features">
-        <li><strong>Send a book from your phone.</strong> Upload on the web dashboard; the Kobo's next sync downloads it, verifies the file by its bytes, and places it in the library. Files are checked on both ends, a failed upload cleans up after itself, and the reason for any failure is shown back on the phone.</li>
-        <li><strong>No backend server.</strong> Postgres row-level security and storage path policies on Supabase keep each user's files and queue private; no client holds a privileged key.</li>
-        <li><strong>Offline-first sync.</strong> Reading positions merge server-side and never move backwards, even across devices with skewed clocks.</li>
-        <li><strong>Automatic storage cleanup</strong> with a dry-run plan before anything is removed, and a storage meter on the device.</li>
-        <li><strong>Its own UI component library</strong> for e-ink: design tokens, widgets, panels, heatmap and calendar, with 16-level dithering and colour on the Kaleido panel.</li>
-        <li><strong>Release engineering:</strong> 1,100+ Rust tests and Playwright tests for the dashboard; device binaries are tested under QEMU before release; notarized macOS build; over-the-air updates with rollback.</li>
+        <li><strong>Send a book from your phone</strong><span>Upload on the web dashboard; the Kobo's next sync downloads it, verifies the file by its bytes, and places it in the library. Files are checked on both ends, a failed upload cleans up after itself, and the reason for any failure is shown back on the phone.</span></li>
+        <li><strong>No backend server</strong><span>Postgres row-level security and storage path policies on Supabase keep each user's files and queue private; no client holds a privileged key.</span></li>
+        <li><strong>Offline-first sync</strong><span>Reading positions merge server-side and never move backwards, even across devices with skewed clocks.</span></li>
+        <li><strong>Automatic storage cleanup</strong><span>Downloads you have finished are cleared after a grace period, never the one you are reading, with a dry-run plan before anything is removed and a storage meter on the device.</span></li>
+        <li><strong>Its own UI component library</strong><span>Built for e-ink: design tokens, widgets, panels, heatmap and calendar, with 16-level dithering and colour on the Kaleido panel.</span></li>
+        <li><strong>Release engineering</strong><span>1,100+ Rust tests and Playwright tests for the dashboard; device binaries are tested under QEMU before release; notarized macOS build; over-the-air updates with rollback.</span></li>
       </ul>
       <ul class="stack"><li>Rust</li><li>Linux framebuffer and evdev</li><li>D-Bus</li><li>Supabase (Postgres, Storage, RLS)</li><li>JavaScript</li><li>GitHub Actions</li><li class="src"><a href="https://github.com/evanspn/gideon">Source on GitHub</a></li></ul>
     </section>
@@ -119,8 +158,8 @@
       </div>
 
       <ul class="features">
-        <li><strong>Natural-language entry</strong> for dates, exercises, sets, reps, varying weights and notes.</li>
-        <li><strong>Migration-safe delivery.</strong> Every CI run starts a fresh Supabase stack, applies every migration from zero, creates a test user and runs the suite. Deployment rehearses pending migrations against production as a dry run before applying them.</li>
+        <li><strong>Natural-language entry</strong><span>Dates, exercises, sets, reps, varying weights and notes, written the way you would in a notebook.</span></li>
+        <li><strong>Migration-safe delivery</strong><span>Every CI run starts a fresh Supabase stack, applies every migration from zero, creates a test user and runs the suite. Deployment rehearses pending migrations against production as a dry run before applying them.</span></li>
       </ul>
       <ul class="stack"><li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind</li><li>Supabase</li><li>GitHub Actions</li></ul>
     </section>
@@ -129,5 +168,19 @@
       More projects on <a href="https://github.com/evanspn">GitHub</a>. Contact: <a href="mailto:evan.perez.navarro@gmail.com">evan.perez.navarro@gmail.com</a> · <a href="https://www.linkedin.com/in/evan-perez-navarro/">LinkedIn</a>
     </footer>
   </div>
+<script>
+document.querySelectorAll('.tabs').forEach(function (bar) {
+  var tabs = bar.querySelectorAll('[role=tab]');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on);
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    });
+  });
+});
+</script>
 </body>
 </html>
