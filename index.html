@@ -66,13 +66,9 @@
       <h2>gideon</h2>
       <p class="kicker">A reading environment for Kobo e-readers, written in Rust. It replaces the stock reading interface with its own library, EPUB reader and reading statistics, and lets you send a book from your phone to the device.</p>
 
-      <div class="tabs" role="tablist" aria-label="gideon views">
-        <button role="tab" aria-selected="true" aria-controls="gideon-app" id="tab-gideon-app">App</button>
-        <button role="tab" aria-selected="false" aria-controls="gideon-ui" id="tab-gideon-ui">UI components</button>
-      </div>
-      <div class="shots tab-panel" id="gideon-app">
+      <div class="shots">
         <figure>
-          <img src="assets/shots/gideon-stats.png" width="1264" height="1680" loading="lazy"
+          <img src="assets/shots/gideon-today-calendar.png" width="1264" height="1680" loading="lazy"
                alt="Today screen: reading streak, books and pages read, a month calendar of reading sessions and the book in progress">
           <figcaption>Today: reading statistics and what to read next</figcaption>
         </figure>
@@ -85,41 +81,6 @@
           <img src="assets/shots/gideon-reader.png" width="1264" height="1680" loading="lazy"
                alt="A page of Pride and Prejudice in the EPUB reader">
           <figcaption>EPUB reader</figcaption>
-        </figure>
-      </div>
-      <div class="components tab-panel" id="gideon-ui" hidden>
-        <p class="panel-note">Every piece below is drawn by gideon's own Rust component library on the real panel geometry (1264×1680), cropped from headless renders of the app.</p>
-        <figure>
-          <img src="assets/shots/components/stat-tiles.png" width="1264" height="204" loading="lazy" alt="Stat tiles: Streak, books and pages read with qualifiers">
-          <figcaption><strong>Stat tiles.</strong> Streak, books and pages read with qualifiers</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/shots/components/calendar.png" width="1264" height="1035" loading="lazy" alt="Month calendar: Reading sessions laid out as bars, one lane per book">
-          <figcaption><strong>Month calendar.</strong> Reading sessions laid out as bars, one lane per book</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/shots/components/heatmap.png" width="1264" height="610" loading="lazy" alt="Activity heatmap: 18 weeks, four intensity levels and a legend">
-          <figcaption><strong>Activity heatmap.</strong> 18 weeks, four intensity levels and a legend</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/shots/components/sliders.png" width="1264" height="280" loading="lazy" alt="Sheet and sliders: Quick settings: brightness and night warmth">
-          <figcaption><strong>Sheet and sliders.</strong> Quick settings: brightness and night warmth</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/shots/components/setting-tiles.png" width="1264" height="412" loading="lazy" alt="Setting tiles: Accent-ruled tiles for one-tap options">
-          <figcaption><strong>Setting tiles.</strong> Accent-ruled tiles for one-tap options</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/shots/components/list-rows.png" width="1264" height="405" loading="lazy" alt="Section header and list rows: Shared by Today, Library and Settings">
-          <figcaption><strong>Section header and list rows.</strong> Shared by Today, Library and Settings</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/shots/components/continue-card.png" width="1264" height="180" loading="lazy" alt="Continue card: Title, position and progress bar">
-          <figcaption><strong>Continue card.</strong> Title, position and progress bar</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/shots/components/nav-bar.png" width="1264" height="104" loading="lazy" alt="Navigation bar: Active tab marked by weight and an accent bar">
-          <figcaption><strong>Navigation bar.</strong> Active tab marked by weight and an accent bar</figcaption>
         </figure>
       </div>
 
@@ -168,19 +129,5 @@
       More projects on <a href="https://github.com/evanspn">GitHub</a>. Contact: <a href="mailto:evan.perez.navarro@gmail.com">evan.perez.navarro@gmail.com</a> · <a href="https://www.linkedin.com/in/evan-perez-navarro/">LinkedIn</a>
     </footer>
   </div>
-<script>
-document.querySelectorAll('.tabs').forEach(function (bar) {
-  var tabs = bar.querySelectorAll('[role=tab]');
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.setAttribute('aria-selected', on);
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      });
-    });
-  });
-});
-</script>
 </body>
 </html>
