@@ -17,6 +17,11 @@
         <li><a href="https://www.linkedin.com/in/evan-perez-navarro/">LinkedIn</a></li>
         <li><a href="mailto:evan.perez.navarro@gmail.com">evan.perez.navarro@gmail.com</a></li>
       </ul>
+      <nav class="index" aria-label="Projects">
+        <a href="#ask-ghost"><strong>Ask Ghost</strong><span>AI assistant: model routing, research worker, memory</span></a>
+        <a href="#gideon"><strong>gideon</strong><span>Rust reading environment for Kobo e-readers</span></a>
+        <a href="#solaire"><strong>Solaire Planner</strong><span>Workout tracker with a plain-text parser</span></a>
+      </nav>
     </header>
 
     <section class="lede">
@@ -29,21 +34,22 @@
       <h2>Ask Ghost <span class="tag">private</span></h2>
       <p class="kicker">A personal AI assistant for money, plans and everything else, used from the phone. The interesting part is the harness around the model: which model answers, what it remembers, which tools it can touch, and what it is never trusted with.</p>
 
+      <div class="split">
       <figure class="diagram">
         <svg class="arch" viewBox="0 0 500 640" role="img" aria-labelledby="ag-title"><title id="ag-title">Ask Ghost architecture: phone app, automatic model routing, shared tool layer, deep-research worker, loopback data API, encrypted store, and nightly memory consolidation</title><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><rect class="node" x="16" y="16" width="468" height="52" rx="10"/><text class="t" x="28" y="40">Phone app</text><text class="s" x="28" y="60">Next.js PWA · streamed answers</text><rect class="node" x="16" y="104" width="222" height="86" rx="10"/><text class="t" x="28" y="128">Quick chat</text><text class="s" x="28" y="148">Claude Haiku by default,</text><text class="s" x="28" y="165">Sonnet when the question</text><text class="s" x="28" y="182">needs it: chosen in code</text><rect class="node hl" x="262" y="104" width="222" height="86" rx="10"/><text class="t" x="274" y="128">Deep research</text><text class="s" x="274" y="148">Claude Opus, high effort,</text><text class="s" x="274" y="165">queued in the background</text><rect class="node" x="16" y="226" width="222" height="86" rx="10"/><text class="t" x="28" y="250">Tool layer</text><text class="s" x="28" y="270">21 tools · skills on demand</text><text class="s" x="28" y="287">date and figure maths</text><text class="s" x="28" y="304">in code, never the model</text><rect class="node hl" x="262" y="226" width="222" height="86" rx="10"/><text class="t" x="274" y="250">Research worker</text><text class="s" x="274" y="270">claims queued questions,</text><text class="s" x="274" y="287">researches with the same</text><text class="s" x="274" y="304">tools; pushes the answer</text><rect class="node" x="16" y="348" width="222" height="70" rx="10"/><text class="t" x="28" y="372">Data API</text><text class="s" x="28" y="392">loopback RPC · fixed ops</text><text class="s" x="28" y="409">no outbound network</text><rect class="node" x="262" y="348" width="222" height="70" rx="10"/><text class="t" x="274" y="372">MCP server</text><text class="s" x="274" y="392">the same tools,</text><text class="s" x="274" y="409">one implementation</text><rect class="node store" x="16" y="454" width="468" height="52" rx="10"/><text class="t" x="28" y="478">Encrypted store</text><text class="s" x="28" y="498">memory · goals · reminders · research queue · conversations</text><rect class="node" x="16" y="542" width="222" height="86" rx="10"/><text class="t" x="28" y="566">Nightly consolidation</text><text class="s" x="28" y="586">adds facts only with a</text><text class="s" x="28" y="603">verbatim owner quote;</text><text class="s" x="28" y="620">backup and prune</text><rect class="node" x="262" y="542" width="222" height="86" rx="10"/><text class="t" x="274" y="566">Weekly brief</text><text class="s" x="274" y="586">no tools; prose rejected</text><text class="s" x="274" y="603">if it contains a digit</text><line class="e" x1="127" y1="68" x2="127" y2="102" marker-end="url(#ah)"/><line class="e" x1="238" y1="147" x2="260" y2="147" marker-end="url(#ah)"/><line class="e" x1="127" y1="190" x2="127" y2="224" marker-end="url(#ah)"/><line class="e" x1="373" y1="190" x2="373" y2="224" marker-end="url(#ah)"/><line class="e" x1="127" y1="312" x2="127" y2="346" marker-end="url(#ah)"/><line class="e" x1="373" y1="312" x2="373" y2="346" marker-end="url(#ah)"/><line class="e" x1="262" y1="383" x2="240" y2="383" marker-end="url(#ah)"/><line class="e" x1="127" y1="418" x2="127" y2="452" marker-end="url(#ah)"/><line class="e" x1="127" y1="540" x2="127" y2="508" marker-end="url(#ah)"/></svg>
         <figcaption>Architecture. Highlighted: the background research path.</figcaption>
       </figure>
-
-      <ul>
+      <ul class="harness">
         <li><strong>Automatic model routing.</strong> A small model answers by default; code moves the question to a mid-tier model for documents, comparisons, long questions or long threads. When a question deserves real research, the assistant escalates it itself to a top-tier model at high effort. The user never picks a model, and token cost is tracked per model.</li>
         <li><strong>A background research worker.</strong> Escalated questions go into a durable queue instead of keeping the phone waiting. A worker on the server claims them a few at a time, researches each one with web search and the same tools and memory the chat uses, then stores the answer and sends a push notification. If a run fails, the worker retries on a fallback path, so no question is silently dropped.</li>
         <li><strong>One tool layer, two agent loops.</strong> The chat and the research worker share one tool implementation, which is also exposed as an MCP server. Skills load on demand from a short, cache-stable index.</li>
         <li><strong>Safety by structure, not by prompt.</strong> The unattended weekly brief is written by a model with no tools, and its prose is rejected if it contains a digit, so every figure comes from deterministic code. Third-party names pass a character allowlist before any model sees them, and web results are treated as data, never instructions.</li>
         <li><strong>Infrastructure.</strong> A single loopback RPC service with a fixed op table and no outbound network, reached through an outbound-only tunnel with a self-healing watchdog; two-key AES-GCM encryption so the server cannot read the financial data it stores; integrity-checked backups; and behavioural evals against the deployed app.</li>
       </ul>
-            <h3>Memory</h3>
+      </div>
+      <h3>Memory</h3>
       <p>Memory is designed so the owner can read and correct everything the assistant believes, and so the model cannot write itself a false history.</p>
-      <ul>
+      <ul class="features">
         <li><strong>Layers.</strong> The current thread is short-term context. Durable facts about the owner are short, capped, deduplicated records. Goals with progress notes, reminders, calendar events and tickets are separate structured tables, each with its own tools, rather than free text.</li>
         <li><strong>Always in context.</strong> Every prompt carries what the assistant knows (facts plus active goals), placed after the prompt-cache breakpoint so the cached instructions stay byte-stable. If the store is unreachable, the block is empty rather than an error.</li>
         <li><strong>Written in conversation.</strong> The model can remember, recall and forget facts as it talks. Its instructions limit it to facts about the owner, never conclusions drawn from their data.</li>
@@ -52,7 +58,7 @@
         <li><strong>Learned style with fixed limits.</strong> The assistant can append short notes on how the owner likes answers (the most recent 25 are kept), but its safety rules sit after them in the prompt, where a self-adjustment cannot reach them.</li>
         <li><strong>Private by default.</strong> Every conversation turn is encrypted at rest with AES-256-GCM and pruned after 90 days.</li>
       </ul>
-      <p class="stack">Next.js · Python · SQLite · Claude API (Haiku, Sonnet, Opus) · MCP · systemd · Vercel</p>
+      <ul class="stack"><li>Next.js</li><li>Python</li><li>SQLite</li><li>Claude API (Haiku, Sonnet, Opus)</li><li>MCP</li><li>systemd</li><li>Vercel</li></ul>
     </section>
 
     <!-- gideon -->
@@ -78,7 +84,7 @@
         </figure>
       </div>
 
-      <ul>
+      <ul class="features">
         <li><strong>Send a book from your phone.</strong> Upload on the web dashboard; the Kobo's next sync downloads it, verifies the file by its bytes, and places it in the library. Files are checked on both ends, a failed upload cleans up after itself, and the reason for any failure is shown back on the phone.</li>
         <li><strong>No backend server.</strong> Postgres row-level security and storage path policies on Supabase keep each user's files and queue private; no client holds a privileged key.</li>
         <li><strong>Offline-first sync.</strong> Reading positions merge server-side and never move backwards, even across devices with skewed clocks.</li>
@@ -86,7 +92,7 @@
         <li><strong>Its own UI component library</strong> for e-ink: design tokens, widgets, panels, heatmap and calendar, with 16-level dithering and colour on the Kaleido panel.</li>
         <li><strong>Release engineering:</strong> 1,100+ Rust tests and Playwright tests for the dashboard; device binaries are tested under QEMU before release; notarized macOS build; over-the-air updates with rollback.</li>
       </ul>
-      <p class="stack">Rust · Linux framebuffer and evdev · D-Bus · Supabase (Postgres, Storage, RLS) · JavaScript · GitHub Actions · <a href="https://github.com/evanspn/gideon">Source on GitHub</a></p>
+      <ul class="stack"><li>Rust</li><li>Linux framebuffer and evdev</li><li>D-Bus</li><li>Supabase (Postgres, Storage, RLS)</li><li>JavaScript</li><li>GitHub Actions</li><li class="src"><a href="https://github.com/evanspn/gideon">Source on GitHub</a></li></ul>
     </section>
 
     <!-- SolairePlanner -->
@@ -94,7 +100,7 @@
       <h2>Solaire Planner <span class="tag">private</span></h2>
       <p class="kicker">A workout tracker where you log a session the way you would write it in a notebook. A text parser turns lines like <code>8,8,8@155</code> into structured sets, with live progression stats as you type.</p>
 
-      <div class="shots">
+      <div class="shots phone">
         <figure>
           <img src="assets/shots/solaire-input.png" width="780" height="1688" loading="lazy"
                alt="Workout typed as plain text and parsed into exercises and sets, with progression stats">
@@ -112,11 +118,11 @@
         </figure>
       </div>
 
-      <ul>
+      <ul class="features">
         <li><strong>Natural-language entry</strong> for dates, exercises, sets, reps, varying weights and notes.</li>
         <li><strong>Migration-safe delivery.</strong> Every CI run starts a fresh Supabase stack, applies every migration from zero, creates a test user and runs the suite. Deployment rehearses pending migrations against production as a dry run before applying them.</li>
       </ul>
-      <p class="stack">React · TypeScript · Vite · Tailwind · Supabase · GitHub Actions</p>
+      <ul class="stack"><li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind</li><li>Supabase</li><li>GitHub Actions</li></ul>
     </section>
 
     <footer class="site">
